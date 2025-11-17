@@ -1,0 +1,62 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Conquest_input",
+	"patterns": [
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#constants"
+		},
+		{
+			"include": "#comments"
+		}
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line",
+					"match": "#.*$"
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.conquest_input",
+					"match": "^(?i:(general|atom|atommove|io|mine|sc|dm|diag|md|spin|flag_deltascf|deltascf|cdft|exx|vdWDFT|DFT-D2_range|xl|basis|process|grid))(?=\\.)"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"name": "string.unquoted.plain.conquest_input",
+					"match": "\\b(?<!\\w)[A-Za-z0-0_\\.:/\\+\\-]+\\b"
+				}
+			]
+		},
+		"constants": {
+			"name": "constant.boolean",
+			"patterns": [
+				{
+					"name": "constant.language.boolean.true",
+					"match": "\\s[T]\\s"
+				},
+				{
+					"name": "constant.language.boolean.false",
+					"match": "\\s[F]\\s"
+				},
+				{
+					"name": "constant.numeric",
+					"match": "\\b[-+]?(?:\\d*\\.\\d+|\\d+)(?:[eE][-+]?\\d+)?\\b"
+				}
+			]
+		}
+	},
+	"scopeName": "source.conquest_input"
+}

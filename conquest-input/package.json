@@ -1,0 +1,25 @@
+{
+  "name": "conquest-input",
+  "displayName": "Conquest_input",
+  "description": "TextMate Grammar for Conquest_input files, for the large-scale DFT software, CONQUEST",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "conquest_input",
+      "aliases": ["Conquest_input", "conquest_input"],
+      "extensions": [""],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "conquest_input",
+      "scopeName": "source.conquest_input",
+      "path": "./syntaxes/conquest_input.tmLanguage.json"
+    }]
+  }
+}

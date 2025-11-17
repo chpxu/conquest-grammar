@@ -1,0 +1,46 @@
+Process.Job coo
+Process.CoordFormat cell
+
+IO.WriteOutToFile F
+IO.OutputFile Test
+IO.Iprint 1
+# IO.Coordinates coord_firstcellopt.dat
+IO.Coordinates coordsBiMn7O12.in
+IO.AtomChargeOutput T
+# errored for non static IO.outputWF T
+#IO.writeDOS T
+#IO.write_proj_DOS T
+
+minE.SelfConsistent T
+minE.sc_tolerance 1.0e-8
+SC.maxIters 200
+Grid.GridCutoff 200
+
+Diag.MPMesh T
+Diag.MpMeshX 4
+Diag.MpMeshY 4
+Diag.MpMeshZ 4
+
+# Start using combinedafter cell and ion runs
+AtomMove.TypeOfRun static
+AtomMove.MaxForceTol 5e-4
+#AtomMove.ReuseDM T
+#AtomMove.OptCell T
+#AtomMove.OptCellMethod 2
+AtomMove.StressTolerance 0.1
+AtomMove.EnthalpyTolerance 0.1
+#General.LoadDM T
+General.NumberOfSpecies  6
+General.PseudopotentialType hamann
+Spin.SpinPolarised T
+Spin.FixSpin  F
+# General.DistanceUnits Ang
+
+
+%block ChemicalSpeciesLabel
+  1 16.00000000 O
+  2 208.9800000000 Bi
+  3 54.9400000000 MnA_U
+  4 54.9400000000 MnB_U
+  5 54.9400000000 MnA_D
+%endblock

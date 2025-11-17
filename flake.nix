@@ -1,7 +1,7 @@
 {
-  description = "Opinionated Flake for Python/C/C++/JS Development";
+  description = "Flake for CONQUEST grammar.";
   inputs.nixpkgs = {
-    url = "github:NixOS/nixpkgs/aa9d4729cbc99dabacb50e3994dcefb3ea0f7447";
+    url = "github:NixOS/nixpkgs/";
   };
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
@@ -25,9 +25,9 @@
         lib = pkgs.lib;
         installC = false;
         installPython = false;
-        installJS = false;
-        installLatex = true;
-        useLLVM = true;
+        installJS = true;
+        installLatex = false;
+        useLLVM = false;
         llvmVer = "20";
         pythonVer = "312";
         nodeVer = "22";
