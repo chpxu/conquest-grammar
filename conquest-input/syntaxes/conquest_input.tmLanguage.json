@@ -3,24 +3,46 @@
 	"name": "Conquest_input",
 	"patterns": [
 		{
-			"include": "#keywords"
+			"include": "#comments"
 		},
 		{
-			"include": "#strings"
+			"include": "#block"
+		},
+		{
+			"include": "#keywords"
 		},
 		{
 			"include": "#constants"
 		},
 		{
-			"include": "#comments"
+			"include": "#strings"
 		}
 	],
 	"repository": {
 		"comments": {
 			"patterns": [
 				{
-					"name": "comment.line",
+					"name": "comment.line.number-sign.conquest_input",
 					"match": "#.*$"
+				}
+			]
+		},
+		"block": {
+			"patterns": [
+				{
+					"match": "^\\s*(%block)(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+					"captures": {
+						"1": {
+							"name": "keyword.control.block.conquest_input"
+						},
+						"2": {
+							"name": "entity.name.type.block.conquest_input"
+						}
+					}
+				},
+				{
+					"name": "keyword.control.block.conquest_input",
+					"match": "^\\s*%endblock\\b"
 				}
 			]
 		},
@@ -32,28 +54,27 @@
 				}
 			]
 		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.boolean.true.conquest_input",
+					"match": "\\b[T]\\b"
+				},
+				{
+					"name": "constant.language.boolean.false.conquest_input",
+					"match": "\\b[F]\\b"
+				},
+				{
+					"name": "constant.numeric.conquest_input",
+					"match": "(?<![\\w.])[-+]?(?:\\d+\\.\\d*|\\.\\d+|\\d+)(?:[eE][-+]?\\d+)?(?![\\w.])"
+				}
+			]
+		},
 		"strings": {
 			"patterns": [
 				{
 					"name": "string.unquoted.plain.conquest_input",
-					"match": "\\b(?<!\\w)[A-Za-z0-0_\\.:/\\+\\-]+\\b"
-				}
-			]
-		},
-		"constants": {
-			"name": "constant.boolean",
-			"patterns": [
-				{
-					"name": "constant.language.boolean.true",
-					"match": "\\s[T]\\s"
-				},
-				{
-					"name": "constant.language.boolean.false",
-					"match": "\\s[F]\\s"
-				},
-				{
-					"name": "constant.numeric",
-					"match": "\\b[-+]?(?:\\d*\\.\\d+|\\d+)(?:[eE][-+]?\\d+)?\\b"
+					"match": "\\b[A-Za-z_][A-Za-z0-9_.:/+-]*\\b"
 				}
 			]
 		}
